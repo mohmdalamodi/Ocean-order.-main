@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر أوشن - Ocean</title>
+    <style>
+        :root { --primary: #1a4d2e; --accent: #c29b40; --bg: #f8f9fa; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); margin: 0; padding: 10px; color: #333; text-align: right; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        
+        .header-container { text-align: center; padding: 20px 0; border-bottom: 2px solid #f0f0f0; margin-bottom: 20px; }
+        .header-container h1 { color: var(--primary); font-size: 32px; margin: 0; font-weight: bold; }
+        .header-container p { color: var(--accent); margin: 5px 0; font-size: 16px; font-weight: 500; }
+        
+        .category-title { background: var(--primary); color: white; padding: 14px; border-radius: 12px; margin: 25px 0 10px; font-weight: bold; text-align: center; font-size: 18px; }
+        .item { display: flex; align-items: center; justify-content: space-between; padding: 15px; border-bottom: 1px solid #eee; }
+        .item-info { flex-grow: 1; }
+        .item-name { font-weight: bold; color: var(--primary); display: block; font-size: 16px; }
+        .item-price { color: var(--accent); font-size: 14px; font-weight: bold; margin-top: 2px; display: block; }
+        .qty-input { width: 60px; text-align: center; border: 2px solid #ddd; border-radius: 10px; padding: 8px; font-weight: bold; font-size: 16px; outline: none; background: #fff; }
+
+        /* خيار طلب أرقام المناديب */
+        .delivery-request-box { background: #fff9eb; padding: 15px; border-radius: 12px; margin: 20px 0; border: 1px dashed var(--accent); display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+        .delivery-request-box input[type="checkbox"] { width: 22px; height: 22px; cursor: pointer; accent-color: var(--primary); }
+        .delivery-label { font-weight: bold; color: #856404; font-size: 15px; cursor: pointer; }
+
+        .footer { position: sticky; bottom: 0; background: white; padding: 20px; border-top: 3px solid var(--primary); text-align: center; margin-top: 30px; border-radius: 0 0 20px 20px; box-shadow: 0 -5px 15px rgba(0,0,0,0.05); }
+        .total-text { font-size: 24px; font-weight: bold; margin-bottom: 15px; color: var(--primary); }
+        .btn-order { background: #25d366; color: white; border: none; padding: 16px; border-radius: 14px; width: 100%; font-size: 19px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-order:hover { background: #1ebe57; transform: scale(1.01); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-container">
+        <h1>أوشن - Ocean 🌿</h1>
+        <p>لورق العنب والفتة</p>
+    </div>
+
+    <div class="category-title">بوكسات ورق العنب</div>
+    <div class="item">
+        <div class="item-info"><span class="item-name">بوكس صغير (7 حبات)</span><span class="item-price">2,000 ريال</span></div>
+        <input type="number" class="qty-input" data-name="بوكس صغير (7 حبات)" data-price="2000" value="0" min="0" oninput="calculateTotal()">
+    </div>
+    <div class="item">
+        <div class="item-info"><span class="item-name">بوكس وسط (10 حبات)</span><span class="item-price">3,000 ريال</span></div>
+        <input type="number" class="qty-input" data-name="بوكس وسط (10 حبات)" data-price="3000" value="0" min="0" oninput="calculateTotal()">
+    </div>
+    <div class="item">
+        <div class="item-info"><span class="item-name">بوكس كبير (17 حبة)</span><span class="item-price">5,000 ريال</span></div>
+        <input type="number" class="qty-input" data-name="بوكس كبير (17 حبة)" data-price="5000" value="0" min="0" oninput="calculateTotal()">
+    </div>
+
+    <div class="category-title">صحون المناسبات</div>
+    <div class="item">
+        <div class="item-info"><span class="item-name">صحن مناسبات (35 حبة)</span><span class="item-price">10,000 ريال</span></div>
+        <input type="number" class="qty-input" data-name="صحن مناسبات (35 حبة)" data-price="10000" value="0" min="0" oninput="calculateTotal()">
+    </div>
+    <div class="item">
+        <div class="item-info"><span class="item-name">صحن مناسبات (50 حبة)</span><span class="item-price">14,000 ريال</span></div>
+        <input type="number" class="qty-input" data-name="صحن مناسبات (50 حبة)" data-price="14000" value="0" min="0" oninput="calculateTotal()">
+    </div>
+    <div class="item">
+        <div class="item-info"><span class="item-name">صحن مناسبات (100 حبة)</span><span class="item-price">28,000 ريال</span></div>
+        <input type="number" class="qty-input" data-name="صحن مناسبات (100 حبة)" data-price="28000" value="0" min="0" oninput="calculateTotal()">
+    </div>
+
+    <div class="category-title">بوكسات VIP الملكية</div>
+    <div class="item">
+        <div class="item-info"><span class="item-name">بوكس VIP (25 حبة)</span><span class="item-price">10,000 ريال</span></div>
+        <input type="number" class="qty-input" data-name="بوكس VIP (25 حبة)" data-price="10000" value="0" min="0" oninput="calculateTotal()">
+    </div>
+    <div class="item">
+        <div class="item-info"><span class="item-name">بوكس VIP (45 حبة)</span><span class="item-price">16,000 ريال</span></div>
+        <input type="number" class="qty-input" data-name="بوكس VIP (45 حبة)" data-price="16000" value="0" min="0" oninput="calculateTotal()">
+    </div>
+
+    <div class="category-title">فتة ورق عنب</div>
+    <div class="item">
+        <div class="item-info"><span class="item-name">فتة أوشن (حجم وسط)</span><span class="item-price">2,500 ريال</span></div>
+        <input type="number" class="qty-input" data-name="فتة أوشن (حجم وسط)" data-price="2500" value="0" min="0" oninput="calculateTotal()">
+    </div>
+    <div class="item">
+        <div class="item-info"><span class="item-name">فتة أوشن (حجم كبير)</span><span class="item-price">5,000 ريال</span></div>
+        <input type="number" class="qty-input" data-name="فتة أوشن (حجم كبير)" data-price="5000" value="0" min="0" oninput="calculateTotal()">
+    </div>
+
+    <div class="delivery-request-box" onclick="document.getElementById('deliveryCheck').click()">
+        <input type="checkbox" id="deliveryCheck" onclick="event.stopPropagation()">
+        <label class="delivery-label" for="deliveryCheck">أرغب في الحصول على أرقام مناديب التوصيل</label>
+    </div>
+
+    <div class="footer">
+        <div class="total-text">الإجمالي الكلي: <span id="totalPrice">0</span> ريال</div>
+        <button class="btn-order" onclick="sendToWhatsApp()">إرسال الطلب عبر واتساب</button>
+    </div>
+</div>
+
+<script>
+    function calculateTotal() {
+        let total = 0;
+        const inputs = document.querySelectorAll('.qty-input');
+        inputs.forEach(input => {
+            const price = parseInt(input.getAttribute('data-price')) || 0;
+            const qty = parseInt(input.value) || 0;
+            total += (price * qty);
+        });
+        document.getElementById('totalPrice').innerText = total.toLocaleString('en-US');
+    }
+
+    function sendToWhatsApp() {
+        let message = "مرحباً *أوشن*، أريد تقديم طلب جديد:%0A%0A";
+        let hasItems = false;
+        
+        const items = document.querySelectorAll('.qty-input');
+        items.forEach(input => {
+            const qty = parseInt(input.value);
+            if (qty > 0) {
+                const name = input.getAttribute('data-name');
+                message += `• *${name}*%0A   الكمية: (${qty})%0A`;
+                hasItems = true;
+            }
+        });
+
+        if (!hasItems) {
+            alert("يرجى اختيار صنف واحد على الأقل قبل الإرسال.");
+            return;
+        }
+
+        const finalTotal = document.getElementById('totalPrice').innerText;
+        message += `%0A💰 *الإجمالي الكلي: ${finalTotal} ريال*%0A`;
+
+        // إضافة ملاحظة المناديب
+        if (document.getElementById('deliveryCheck').checked) {
+            message += `%0A🚚 *ملاحظة:* يرجى تزويدي بأرقام مناديب التوصيل المتاحين.%0A`;
+        }
+
+        // الاستفسار عن جهوزية الطلب
+        message += `%0A📍 *يرجى تزويدنا متى سيكون الطلب جاهزاً؟*%0A%0Aشكراً لكم.`;
+
+        const phone = "967734272735";
+        const url = `https://wa.me/${phone}?text=${message}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
